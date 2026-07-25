@@ -170,18 +170,6 @@ AI-powered video support platform with a real-time agent copilot and auto-genera
 
 ---
 
-
-### 🎯 2026 Roadmap
-
-- [ ] Land a paid Software / Full-Stack Engineering internship
-- [ ] Grow LinkedIn to 3,000 followers (currently 506)
-- [ ] Launch a tech-focused Instagram page
-- [ ] Freelance ₹1,00,000 building websites for small businesses
-- [ ] Push CGPA from 7.96 toward 8.6+
-- [ ] Land GSoC 2026 with the Wikimedia Foundation
-
----
-
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a56db,100:0f2027&height=120&section=footer"/>
