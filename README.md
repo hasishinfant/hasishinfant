@@ -162,14 +162,6 @@ AI-powered video support platform with a real-time agent copilot and auto-genera
 
 ---
 
-### 🏆 Trophies
-
-<div align="center">
-<img src="https://github-profile-trophy.vercel.app/?username=hasishinfant&theme=tokyonight&no-frame=true&row=1&column=6&margin-w=8"/>
-</div>
-
----
-
 <div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a56db,100:0f2027&height=120&section=footer"/>
