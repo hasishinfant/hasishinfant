@@ -1,18 +1,3 @@
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:2c5364,100:1a56db&height=220&section=header&text=Hasish%20Infant%20D&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Full%20Stack%20Developer%20%7C%20AI%20Builder%20%7C%20Marine-Tech%20Innovator&descAlignY=55&descSize=18&descColor=d0e8ff" width="100%"/>
-
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&weight=500&size=22&duration=3000&pause=800&color=58A6FF&center=true&vCenter=true&width=650&lines=Building+AI-powered+products+that+actually+ship;React+%7C+Node.js+%7C+AWS+%7C+Claude+API;GSoC+2026+Proposal+%40+Wikimedia+Foundation;Top+52+%2F+All-India+%40+TBO+VoyageHack+3.0" alt="Typing SVG" />
-
-<br/>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-hasish--infant-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/hasish-infant)
-[![Gmail](https://img.shields.io/badge/Email-hasbtech28edu-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:hasbtech28edu@gmail.com)
-
-</div>
-
----
-
 ### 👋 About Me
 
 I'm a **pre-final year B.Tech CSE student** at Alliance University, Bengaluru — specializing in Full Stack Development. I build AI-powered products that solve real problems, not tutorial clones.
