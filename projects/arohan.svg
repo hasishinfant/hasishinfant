@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500" role="img" aria-label="AROHAN architecture">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .flow{animation:flow 1.6s linear infinite}
+  .pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes flow{to{stroke-dashoffset:-36}}
+  @keyframes pulse{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<clipPath id="c-arohan"><rect width="560" height="500" rx="12"/></clipPath>
+<g clip-path="url(#c-arohan)">
+<rect width="560" height="500" fill="#0d1117"/>
+<rect x="0" y="0" width="560" height="5" fill="#f0883e"/>
+<text x="24" y="50" font-size="28" font-weight="700" fill="#e6edf3">AROHAN</text>
+<rect x="308" y="28" width="228" height="24" rx="12" fill="none" stroke="#f0883e" stroke-opacity=".6"/>
+<text x="422" y="44" font-size="11" font-weight="600" fill="#f0883e" text-anchor="middle" letter-spacing=".5">SMART INDIA HACKATHON 2026</text>
+<text x="24" y="78" font-size="15" fill="#8b949e">Logistics that reroutes before the road</text>
+<text x="24" y="98" font-size="15" fill="#8b949e">closes, built for India's North East</text>
+<defs><marker id="h-arohan" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f0883e"/></marker></defs>
+<path d="M170,133 C186,133 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-0.00s" d="M170,133 C186,133 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,199 C186,199 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-0.37s" d="M170,199 C186,199 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,265 C186,265 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-0.74s" d="M170,265 C186,265 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,331 C186,331 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-1.11s" d="M170,331 C186,331 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M280,239 L280,229" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-1.48s" d="M280,239 L280,229" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M355,199 C370,199 370,199 386,199" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-1.85s" d="M355,199 C370,199 370,199 386,199" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M465,225 L465,235" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-2.22s" d="M465,225 L465,235" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M465,291 C465,329 280,329 280,295" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#h-arohan)"/>
+<path class="flow" style="animation-delay:-2.59s" d="M465,291 C465,329 280,329 280,295" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<g><rect x="20" y="107" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="129" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">IMD</text><text x="95.0" y="147" font-size="11.5" fill="#8b949e" text-anchor="middle">rainfall</text></g>
+<g><rect x="20" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">OpenStreetMap</text><text x="95.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">road geometry</text></g>
+<g><rect x="20" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">SRTM</text><text x="95.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">slope</text></g>
+<g><rect x="20" y="305" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="327" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">NASA FIRMS</text><text x="95.0" y="345" font-size="11.5" fill="#8b949e" text-anchor="middle">fire anomalies</text></g>
+<g><rect x="205" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#f0883e" stroke-opacity="0.7"/><text x="280.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Action card</text><text x="280.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">dispatcher approves</text></g>
+<g><rect x="205" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#f0883e" stroke-opacity="0.7"/><text x="280.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Route risk engine</text><text x="280.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">FastAPI · SQLAlchemy</text></g>
+<g><rect x="390" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Driver console</text><text x="465.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">English · Assamese</text></g>
+<g><rect x="390" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Ground report</text><text x="465.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">confirms the blockage</text></g>
+<rect x="24" y="384" width="92" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="70" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">TypeScript</text>
+<rect x="124" y="384" width="75" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="161" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">FastAPI</text>
+<rect x="207" y="384" width="95" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="254" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">SQLAlchemy</text>
+<rect x="310" y="384" width="77" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="348" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">Pydantic</text>
+<rect x="394" y="384" width="46" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="417" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">OSM</text>
+<rect x="24.0" y="428" width="373.7" height="6" rx="3" fill="#3178c6"/>
+<rect x="399.7" y="428" width="120.8" height="6" rx="3" fill="#3572A5"/>
+<rect x="522.5" y="428" width="11.2" height="6" rx="3" fill="#663399"/>
+<text x="24" y="460" font-size="12" fill="#8b949e">TypeScript 73% · Python 24% · CSS 3%</text>
+<text x="536" y="460" font-size="12" fill="#8b949e" text-anchor="end">updated 2 months ago</text>
+<text x="24" y="482" font-size="11.5" fill="#6e7681">Problem SIH26002 · team Navi Yantriks</text>
+<text x="536" y="482" font-size="11.5" fill="#6e7681" text-anchor="end">hasishinfant/AROHAN</text>
+</g>
+<rect x=".5" y=".5" width="559" height="499" rx="12" fill="none" stroke="#30363d"/>
+</svg>

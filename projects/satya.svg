@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500" role="img" aria-label="Satya architecture">
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .flow{animation:flow 1.6s linear infinite}
+  .pulse{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes flow{to{stroke-dashoffset:-36}}
+  @keyframes pulse{50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<clipPath id="c-satya"><rect width="560" height="500" rx="12"/></clipPath>
+<g clip-path="url(#c-satya)">
+<rect width="560" height="500" fill="#0d1117"/>
+<rect x="0" y="0" width="560" height="5" fill="#a371f7"/>
+<text x="24" y="50" font-size="28" font-weight="700" fill="#e6edf3">Satya</text>
+<rect x="470" y="28" width="66" height="24" rx="12" fill="none" stroke="#a371f7" stroke-opacity=".6"/>
+<circle class="pulse" cx="484" cy="40" r="4" fill="#3fb950"/>
+<text x="494" y="44" font-size="11" font-weight="600" fill="#a371f7" letter-spacing=".5">LIVE</text>
+<text x="24" y="78" font-size="15" fill="#8b949e">AI research desk for Indian stocks that</text>
+<text x="24" y="98" font-size="15" fill="#8b949e">cites every claim and can't be fooled</text>
+<defs><marker id="h-satya" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a371f7"/></marker></defs>
+<path d="M170,166 C186,166 186,265 201,265" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-0.00s" d="M170,166 C186,166 186,265 201,265" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,232 C186,232 186,199 201,199" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-0.37s" d="M170,232 C186,232 186,199 201,199" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,298 C186,298 186,199 201,199" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-0.74s" d="M170,298 C186,298 186,199 201,199" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M280,225 L280,235" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-1.11s" d="M280,225 L280,235" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M355,265 C370,265 370,199 386,199" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-1.48s" d="M355,265 C370,265 370,199 386,199" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M465,225 L465,235" fill="none" stroke="#a371f7" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-satya)"/>
+<path class="flow" style="animation-delay:-1.85s" d="M465,225 L465,235" fill="none" stroke="#a371f7" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
+<g><rect x="20" y="140" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="162" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Market data</text><text x="95.0" y="180" font-size="11.5" fill="#8b949e" text-anchor="middle">Yahoo Finance</text></g>
+<g><rect x="20" y="206" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="228" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Filings · PDFs</text><text x="95.0" y="246" font-size="11.5" fill="#8b949e" text-anchor="middle">user documents</text></g>
+<g><rect x="20" y="272" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="294" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">News</text><text x="95.0" y="312" font-size="11.5" fill="#8b949e" text-anchor="middle">established outlets</text></g>
+<g><rect x="205" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#a371f7" stroke-opacity="0.7"/><text x="280.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Quarantine</text><text x="280.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">prompt-injection guard</text></g>
+<g><rect x="205" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#a371f7" stroke-opacity="0.7"/><text x="280.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Bull · Bear · Skeptic</text><text x="280.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">debating agents</text></g>
+<g><rect x="390" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Judge</text><text x="465.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">quotes checked in code</text></g>
+<g><rect x="390" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Cited memo</text><text x="465.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">calibrated forecast</text></g>
+<rect x="24" y="384" width="56" height="26" rx="13" fill="#a371f7" fill-opacity=".12" stroke="#a371f7" stroke-opacity=".35"/><text x="52" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">React</text>
+<rect x="88" y="384" width="75" height="26" rx="13" fill="#a371f7" fill-opacity=".12" stroke="#a371f7" stroke-opacity=".35"/><text x="125" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">FastAPI</text>
+<rect x="171" y="384" width="61" height="26" rx="13" fill="#a371f7" fill-opacity=".12" stroke="#a371f7" stroke-opacity=".35"/><text x="201" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">pandas</text>
+<rect x="240" y="384" width="88" height="26" rx="13" fill="#a371f7" fill-opacity=".12" stroke="#a371f7" stroke-opacity=".35"/><text x="284" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">Groq LLMs</text>
+<rect x="336" y="384" width="63" height="26" rx="13" fill="#a371f7" fill-opacity=".12" stroke="#a371f7" stroke-opacity=".35"/><text x="368" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">Vercel</text>
+<rect x="24.0" y="428" width="323.9" height="6" rx="3" fill="#3572A5"/>
+<rect x="349.9" y="428" width="148.6" height="6" rx="3" fill="#f1e05a"/>
+<rect x="500.5" y="428" width="32.9" height="6" rx="3" fill="#663399"/>
+<text x="24" y="460" font-size="12" fill="#8b949e">Python 64% · JavaScript 29% · CSS 7%</text>
+<text x="536" y="460" font-size="12" fill="#8b949e" text-anchor="end">updated 4 days ago</text>
+<text x="24" y="482" font-size="11.5" fill="#6e7681">PromptWaves by jsmyn.labs</text>
+<text x="536" y="482" font-size="11.5" fill="#6e7681" text-anchor="end">hasishinfant/satya</text>
+</g>
+<rect x=".5" y=".5" width="559" height="499" rx="12" fill="none" stroke="#30363d"/>
+</svg>
