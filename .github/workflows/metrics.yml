@@ -1,0 +1,42 @@
+name: Profile metrics
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_metrics.py
+      - .github/workflows/metrics.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Draw the metrics cards
+        env:
+          # METRICS_TOKEN (optional) also counts private contributions; the built-in token covers public ones.
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python scripts/build_metrics.py --login ${{ github.repository_owner }} --out metrics
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "Hasish Infant"
+          git config user.email "hasbtech28edu@gmail.com"
+          git add metrics
+          git diff --cached --quiet || git commit -m "Update profile metrics"
+          git push

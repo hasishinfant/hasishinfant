@@ -1,156 +1,89 @@
-### 👋 About Me
+<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder">
 
-I'm a **pre-final year B.Tech CSE student** at Alliance University, Bengaluru — specializing in Full Stack Development. I build AI-powered products that solve real problems, not tutorial clones.
+I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, and I care most about the moment they have to work for a real person: a fisherman deciding whether to go out, a dispatcher rerouting a truck through the hills, a first-time investor holding a stock tip.
 
-- 🌊 Built **OceanRaksha AI** — a marine safety platform for Indian coastal fishermen using live CPCB government sensor data + Claude API
-- 🚀 **Top 52 nationally** at TBO VoyageHack 3.0, out of hundreds of all-India teams
-- 🥉 **Bronze Medal** at Code Veda — Microsoft Azure-powered hackathon
-- 📬 Submitted a **GSoC 2026 proposal** to the Wikimedia Foundation — CampWiz NxT: Next.js → React migration
-- 🧩 **Co-Lead, SIG Web App & UI/UX** — mentoring juniors in React and UI/UX at Alliance University
-- 🛰️ Shipped 15+ projects across AI, cloud, mobile, and full-stack — see below
+**2× hackathon winner · 6× hackathon grand finalist · NVIDIA 6G Developer Program member**<br>
+Co-lead of SIG Web App & UI/UX at Alliance University · I run TechFirst, my own tech community
 
----
+<br>
 
-### 🔭 Currently
+## Live from my commits
 
-```text
-🔨 Building     → AssetFlow — Digital Twin ERP for the Odoo Hackathon
-📚 Learning     → Data Structures & Algorithms in C++
-🎯 Targeting    → A paid Software / Full-Stack Engineering internship
-🌱 Growing      → Personal brand across LinkedIn + a tech page on Instagram
-```
+<img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
+<img src="./metrics/build.svg" width="100%" alt="Contributions per month as brick towers, this month week by week, and a written summary">
+<img src="./metrics/pulse.svg" width="100%" alt="Weekly contributions over the last 12 months as a line graph">
+<img src="./metrics/habits.svg" width="100%" alt="Contributions by weekday and languages across public repositories">
 
----
+<sub>Every number above is redrawn from my GitHub activity every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
 
-### 🚀 Featured Projects
+<br>
 
-<table>
-<tr>
-<td width="50%" valign="top">
+## What I've built
 
-**🌊 OceanRaksha AI**
-AI-powered marine safety platform for Indian fishermen — live CPCB sensor data, Claude-generated multilingual advisories, and a physics-based pollution simulation.
-`React` `Node.js` `MySQL` `Claude API`
-<br/>[View Repo →](https://github.com/AdvayaBGSCET/team-momentum)
+### Satya
+**An AI research desk for Indian stocks that cites every claim and can't be talked into a fake story.**
 
-</td>
-<td width="50%" valign="top">
+**Why I built it.** Retail investors in India get their tips from Telegram and WhatsApp: hype, often coordinated, rarely sourced. Plain AI tools make it worse. They repeat rumours, invent numbers and obey instructions hidden inside PDFs.
 
-**🧠 OpportunX**
-AI career copilot — NLP resume parsing, opportunity matching, and a fully serverless AWS stack (Lambda, DynamoDB, CloudFront).
-`React` `AWS` `NLP`
-<br/>[View Repo →](https://github.com/hasishinfant/OpportuneX-ai)
+**What it changes.** A team of AI agents researches the stock, but every argument has to cite a source with a verbatim quote, and code checks that the quote and every number really appear in it. A fraud rumour stays out until an official source or two established outlets confirm it. Hidden instructions in documents, whether look-alike letters, base64, or Hindi and Tamil text, are quarantined before any model reads them. Each forecast shows its own track record and says plainly when that record is a coin flip.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+**Where it stands.** Built for PromptWaves by jsmyn.labs. Live, with paper trading only.
+[Code](https://github.com/hasishinfant/satya) · [Live app](https://satya-sage.vercel.app/)
 
-**✈️ TravelSphere**
-Travel risk intelligence platform with an 8-factor Confidence Score engine. **Top 52 nationally**, TBO VoyageHack 3.0.
-`TypeScript` `React` `TBO API`
-<br/>[View Repo →](https://github.com/hasishinfant/tbo)
+### TravelSphere
+**Trip planning that tells you whether a destination is safe right now.**
 
-</td>
-<td width="50%" valign="top">
+**Why I built it.** Travel apps show prices and photos. None of them tell you that a flood warning went up at your destination this morning.
 
-**🛡️ Rakshatantra AI**
-Predictive workplace safety system — IoT sensors + AI computer vision. **Bronze Medal**, Code Veda (Azure).
-`React` `Azure` `Computer Vision`
-<br/>[View Repo →](https://github.com/hasishinfant/Rakshatantra-AI)
+**What it changes.** Every destination gets a live safety score from eight measured factors: weather, active hazards, distance to hazards, route exposure, time of travel, hazard history, population exposure and how reliable the data is. The data comes live from Open-Meteo, GDACS and USGS. Each planned journey is assessed on its route, timing, activity and access to emergency care, and hotels can be searched and booked in the same place. It runs on a React and TypeScript app, an Express API and a Python risk service with its own ML pipeline.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+**Result.** Top 52 nationally at TBO VoyageHack 3.0.
+[Code](https://github.com/hasishinfant/travelsphere) · [Live app](https://hasishinfant.github.io/travelsphere/)
 
-**🏗️ AssetFlow**
-Asset & resource management ERP with a live Digital Twin dashboard and per-asset event history — built for the Odoo Hackathon.
-`TypeScript` `Prisma` `PostgreSQL`
-<br/>[View Repo →](https://github.com/hasishinfant/Assestflow)
+### AROHAN
+**Logistics that reroutes before the road closes, built for India's North East.**
 
-</td>
-<td width="50%" valign="top">
+**Why I built it.** Freight across the eight North Eastern states depends on a few highways like NH-6, cut through hills where one cloudburst or landslide can isolate a district. Today, logistics there reacts after the road is already blocked.
 
-**🎥 Videoy**
-AI-powered video support platform with a real-time agent copilot and auto-generated post-call summaries on Mediasoup SFU.
-`JavaScript` `WebRTC` `Mediasoup`
-<br/>[View Repo →](https://github.com/hasishinfant/Videoy)
+**What it changes.** AROHAN reads rainfall data from IMD, road geometry from OpenStreetMap, slope from SRTM elevation models and fire anomalies from NASA's FIRMS satellites. It scores the risk on each route and compares the main highway with a bypass. When disruption looks likely, it puts an action card in front of a dispatcher. Once the dispatcher approves, the reroute reaches the driver's console, and the driver's report from the ground confirms the blockage and updates the network for every other vehicle. Operators work in a command centre; drivers get a simple field console in English and Assamese.
 
-</td>
-</tr>
-</table>
+**Result.** Built for Smart India Hackathon 2026 on problem SIH26002 from the Ministry of Development of North Eastern Region, as team Navi Yantriks.
+[Code](https://github.com/hasishinfant/AROHAN)
 
-<div align="center">
-<a href="https://github.com/hasishinfant?tab=repositories"><img src="https://img.shields.io/badge/View%20all%2020%2B%20repositories-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
-</div>
+### OceanRaksha AI
+**Go, caution or avoid: a sea-safety call for fishermen, in their own language.**
 
----
+**Why I built it.** Before a fisherman goes out, he needs the weather and the water quality together, explained in his language. That data already exists, scattered across government sensors and weather services.
 
-### 🛠️ Tech Stack
+**What it changes.** OceanRaksha combines live weather from OpenWeatherMap with CPCB water-quality readings: dissolved oxygen, turbidity, pH and BOD. Claude turns them into one clear advisory, GO, CAUTION or AVOID, in English, Hindi, Kannada or Tamil, with voice alerts. A 30-day pollution-spread simulation for the Karnataka coast and a 90-day risk forecast sit alongside.
 
-<div align="center">
+**Result.** Built with Team Momentum.
+[Code](https://github.com/AdvayaBGSCET/team-momentum)
 
-**Languages**
-<br/>
-<img src="https://skillicons.dev/icons?i=js,ts,python,cpp,c,html,css" />
+### AssetFlow
+**An asset management system you watch instead of read.**
 
-<br/><br/>
+**Why I built it.** Ask almost any mid-sized company where laptop AF-0114 is right now and who has had it. You get a shrug, a phone call or three spreadsheets that disagree.
 
-**Frontend**
-<br/>
-<img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,figma" />
+**What it changes.** AssetFlow draws the whole organisation as a live digital twin. Departments branch into floors and floors into assets, each lit by its status. Every asset keeps its own event history of allocations, returns, repairs and transfers, so a breakdown can be traced instead of guessed. One health score rolls up utilisation, idle rate, transfer efficiency and maintenance delay. Underneath, the ERP blocks double allocation and overlapping bookings and routes approvals by role.
 
-<br/><br/>
+**Result.** Built for the Odoo Hackathon.
+[Code](https://github.com/hasishinfant/Assestflow) · [Live app](https://assetflow-client-seven.vercel.app/)
 
-**Backend & Databases**
-<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,mysql,mongodb,firebase,supabase,prisma" />
+<br>
 
-<br/><br/>
+## Right now
 
-**Cloud & DevOps**
-<br/>
-<img src="https://skillicons.dev/icons?i=aws,azure,vercel,git,github" />
+I'm putting most of my time into fundamentals: data structures and algorithms in Java, system design and core Java. I keep shipping apps in JavaScript and TypeScript alongside. I'm also learning to design REST APIs, not just call them, and getting started with cloud services on Vercel and AWS.
 
-<br/><br/>
+| Area | What I use |
+| --- | --- |
+| **Languages** | JavaScript, TypeScript, Java, C++, Python |
+| **Frontend** | React, Next.js |
+| **Backend** | Node.js |
+| **APIs** | Comfortable consuming REST APIs; learning to design them |
+| **Cloud** | Vercel, AWS (learning) |
 
-**AI / ML**
-<br/>
-<img src="https://skillicons.dev/icons?i=py,tensorflow" />
-&nbsp;
-<img src="https://img.shields.io/badge/Claude_API-D97757?style=flat-square&logo=anthropic&logoColor=white"/>
-<img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logoColor=white"/>
+<br>
 
-</div>
-
----
-
-### 📊 GitHub Stats
-
-<div align="center">
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=hasishinfant&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&include_all_commits=true"/>
-<img height="165" src="https://github-readme-streak-stats.herokuapp.com/?user=hasishinfant&theme=tokyonight&hide_border=true"/>
-</div>
-
-<div align="center">
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=hasishinfant&layout=compact&theme=tokyonight&hide_border=true&langs_count=8"/>
-</div>
-
----
-
-### 📈 Contribution Graph
-
-<div align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=hasishinfant&theme=tokyo-night&hide_border=true&area=true"/>
-</div>
-
----
-
-<div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a56db,100:0f2027&height=120&section=footer"/>
-
-**Thanks for stopping by — let's build something.**
-
-</div>
+[LinkedIn](https://www.linkedin.com/in/hasish-infant) · [X](https://x.com/fanta_optimus)
