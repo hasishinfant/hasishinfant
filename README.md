@@ -1,4 +1,4 @@
-<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder, Bengaluru, class of 2028">
+<img src="./assets/hero.svg" width="100%" alt="Photo of Hasish Infant speaking at an event, beside the text: Hasish Infant, full-stack AI builder. I take AI apps from the interface, through the model calls, to a live deploy, and then demo them. Bengaluru, B.Tech CSE at Alliance University, class of 2028.">
 
 I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, and I care most about the moment they have to work for a real person: a fisherman deciding whether to go out, a dispatcher rerouting a truck through the hills, a first-time investor holding a stock tip.
 
