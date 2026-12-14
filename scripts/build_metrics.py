@@ -456,6 +456,7 @@ def main():
     ap.add_argument("--login", default="hasishinfant")
     ap.add_argument("--fixture")
     ap.add_argument("--out", default="metrics")
+    ap.add_argument("--days-json", help="also write the last year's daily counts here, for the city film")
     ap.add_argument("--readme", help="README to refresh between <!--now:start--> and <!--now:end-->")
     args = ap.parse_args()
     if args.fixture:
@@ -467,11 +468,12 @@ def main():
         data = fetch_live(args.login, token)
     s = analyse(data)
     os.makedirs(args.out, exist_ok=True)
-    import build_city
-    for name, fn in (("dashboard", dashboard), ("build", build), ("pulse", pulse), ("habits", habits),
-                     ("city", build_city.city)):
+    for name, fn in (("dashboard", dashboard), ("build", build), ("pulse", pulse), ("habits", habits)):
         with open(os.path.join(args.out, f"{name}.svg"), "w") as f:
             f.write(fn(s, data))
+    if args.days_json:
+        with open(args.days_json, "w") as f:
+            json.dump({"login": data["login"], "days": [{"date": d.isoformat(), "c": v} for d, v in s["days"]]}, f)
     if args.readme and os.path.exists(args.readme):
         write_now(args.readme, s, data)
     print(f"{s['total']} contributions, {s['active_days']} active days -> {args.out}/")

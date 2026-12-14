@@ -1,0 +1,11 @@
+{
+  "name": "contribution-city",
+  "private": true,
+  "type": "module",
+  "description": "Renders the profile's contribution city film",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": {
+    "puppeteer": "^23.11.1",
+    "three": "^0.170.0"
+  }
+}

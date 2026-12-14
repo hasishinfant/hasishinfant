@@ -1,0 +1,61 @@
+name: Contribution city film
+
+on:
+  schedule:
+    - cron: "40 2 * * *"      # once a day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - city3d/**
+      - .github/workflows/city-film.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: city-film
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Export the last year of contributions
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python scripts/build_metrics.py --login ${{ github.repository_owner }} --out /tmp/metrics --days-json city3d/days.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the renderer
+        working-directory: city3d
+        run: |
+          npm ci --no-audit --no-fund
+          npx puppeteer browsers install chrome
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
+      - name: Render the film
+        working-directory: city3d
+        run: node render.mjs --days days.json --out out/city.webp --quality 50
+
+      # The film lives on its own branch, replaced each day, so main never grows with old renders.
+      - name: Publish to the city-film branch
+        run: |
+          mkdir /tmp/film && cp city3d/out/city.webp /tmp/film/
+          cd /tmp/film
+          git init -q -b city-film
+          git config user.name "Hasish Infant"
+          git config user.email "hasbtech28edu@gmail.com"
+          git add city.webp
+          git commit -q -m "Render the contribution city film"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" city-film

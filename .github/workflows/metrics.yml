@@ -11,7 +11,6 @@ on:
       - scripts/build_projects.py
       - scripts/theme.py
       - scripts/tiny_me.py
-      - scripts/build_city.py
       - .github/workflows/metrics.yml
 
 permissions:

@@ -55,7 +55,7 @@ Learning Java DSA and system design alongside.
 
 ## A year of work
 
-<img src="./metrics/city.svg" width="100%" alt="A miniature art-deco city built from my last 12 months of contributions: each building is a day, its height that day's commits, each district a month. A tiny pixel version of me swings across the rooftops while the camera cuts between angles.">
+<img src="https://raw.githubusercontent.com/hasishinfant/hasishinfant/city-film/city.webp" width="100%" alt="A night city built from my last 12 months of contributions: each building is a day, its height and green glow that day's commits. A tiny voxel version of me runs, swings and climbs across it, filmed from aerial, street-level, chase, top-down and orbit shots, ending on my busiest day.">
 
 <img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
 
@@ -68,4 +68,4 @@ Learning Java DSA and system design alongside.
 
 </details>
 
-<sub>The city, charts, project stats and the Now line are redrawn from my GitHub activity every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
+<sub>The city film is re-rendered from my contributions every day; charts, project stats and the Now line every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
