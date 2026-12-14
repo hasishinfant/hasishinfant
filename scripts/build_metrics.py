@@ -25,10 +25,13 @@ from collections import OrderedDict
 from xml.sax.saxutils import escape
 
 # ---------------------------------------------------------------- palette
-BG, PANEL, BORDER = "#0d1117", "#0d1117", "#30363d"
-TEXT, MUTED, DIM = "#e6edf3", "#8b949e", "#6e7681"
-BLUE = "#58a6ff"
-GREENS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+import theme
+
+BG, PANEL, BORDER = theme.PANEL, theme.PANEL, theme.LINE
+TEXT, MUTED, DIM = theme.PAPER, theme.MUTED, theme.DIM
+BLUE = theme.CYAN
+# contribution levels, empty -> busiest, in the theme's magenta
+GREENS = ["#1d1930", "#4a1f63", "#8a1f7a", "#d1237f", "#ff2e88"]
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 W = 840  # card width; GitHub's README column scales it down cleanly
@@ -156,24 +159,28 @@ def fmt_day(d):
 
 
 # ---------------------------------------------------------------- svg helpers
+CARD_SHADOWS = {"Contributions in 3D": theme.MAG, "Monthly build": theme.CYAN,
+                "Contribution pulse": theme.YEL, "Coding habits": theme.PURP}
+
+
 def card(h, inner, title, subtitle="", extra_css=""):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" role="img" aria-label="{escape(title)}">
-<style>
-  text{{font-family:{FONT}}}
-  .mono{{font-family:{MONO}}}
-  .drop{{animation:drop .55s cubic-bezier(.2,.8,.2,1) both}}
-  .fade{{animation:fade .8s ease-out both}}
-  .grow{{animation:grow .7s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:bottom}}
-  @keyframes drop{{from{{transform:translateY(-34px);opacity:0}}to{{transform:none;opacity:1}}}}
-  @keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
-  @keyframes grow{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}
-  {extra_css}
-</style>
-<rect x=".5" y=".5" width="{W - 1}" height="{h - 1}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>
-<text x="28" y="38" font-size="17" font-weight="600" fill="{BLUE}">{escape(title)}</text>
-<text x="{W - 28}" y="38" font-size="12" fill="{DIM}" text-anchor="end">{escape(subtitle)}</text>
-{inner}
-</svg>'''
+    shadow = CARD_SHADOWS.get(title, theme.MAG)
+    dots = {theme.MAG: "htm", theme.CYAN: "htc", theme.YEL: "hty", theme.PURP: "htp"}[shadow]
+    head = title.upper()
+    body = (theme.halftone(W - 80, 10, 220, dots, .45)
+            + theme.glitch(28, 44, head, 24, length=len(head) * 24 * .5)
+            + f'<text x="{W - 34}" y="38" font-size="12" fill="{DIM}" text-anchor="end">{escape(subtitle)}</text>'
+            + inner + theme.glitch_bar(W, h, shadow))
+    out = theme.svg(W, h, body, title, shadow=shadow, off=6)
+    css = """
+  .drop{animation:drop .55s steps(6) both}
+  .fade{animation:fade .8s steps(6) both}
+  .grow{animation:grow .7s steps(7) both;transform-box:fill-box;transform-origin:bottom}
+  @keyframes drop{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+""" + extra_css
+    return out.replace("<style>", "<style>" + css, 1)
 
 
 def level(v, peak):
@@ -235,7 +242,7 @@ def dashboard(s, data):
             cx = ox + (i - j) * a
             cy = oy + (i + j) * b
             hgt = 2 + (math.sqrt(v / peak) * 46 if v else 0)
-            cells.append(prism(round(cx, 1), round(cy, 1), a, b, round(hgt, 1), GREENS[level(v, peak)] if v else "#21262d"))
+            cells.append(prism(round(cx, 1), round(cy, 1), a, b, round(hgt, 1), GREENS[level(v, peak)] if v else "#1d1930"))
         bricks.append(f'<g class="drop" style="animation-delay:{.25 + i * .035:.3f}s">{"".join(cells)}</g>')
 
     best_d, best_v = s["best_day"]
@@ -351,7 +358,7 @@ def pulse(s, data):
     line = smooth_path(pts, floor=y1)
     area = line + f"L{pts[-1][0]:.1f},{y1}L{pts[0][0]:.1f},{y1}Z"
     grid = "".join(
-        f'<line x1="{x0}" y1="{y1 - f * (y1 - y0):.1f}" x2="{x1}" y2="{y1 - f * (y1 - y0):.1f}" stroke="#21262d"/>'
+        f'<line x1="{x0}" y1="{y1 - f * (y1 - y0):.1f}" x2="{x1}" y2="{y1 - f * (y1 - y0):.1f}" stroke="#1d1930"/>'
         f'<text x="{x0 - 10}" y="{y1 - f * (y1 - y0) + 4:.1f}" font-size="11" fill="{DIM}" text-anchor="end">{round(peak * f)}</text>'
         for f in (0, .5, 1))
     labels, seen = [], set()
@@ -378,7 +385,7 @@ def pulse(s, data):
              + f'<path d="{area}" fill="url(#ar)" class="fade" style="animation-delay:1.6s"/>'
              + f'<path d="{line}" fill="none" stroke="{GREENS[4]}" stroke-width="2.4" stroke-linejoin="round" pathLength="1" class="draw"/>'
              + peak_note + now_dot
-             + f'<text x="{x0}" y="{h - 16}" font-size="12" fill="{MUTED}">Contributions per week over the last 12 months. The blue dot is this week.</text>')
+             + f'<text x="{x0}" y="{h - 16}" font-size="12" fill="{MUTED}">Contributions per week over the last 12 months. The cyan dot is this week.</text>')
     return card(h, inner, "Contribution pulse", f"{s['total']:,} in 12 months", css)
 
 

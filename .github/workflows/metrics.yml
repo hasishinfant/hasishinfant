@@ -9,6 +9,7 @@ on:
     paths:
       - scripts/build_metrics.py
       - scripts/build_projects.py
+      - scripts/theme.py
       - .github/workflows/metrics.yml
 
 permissions:

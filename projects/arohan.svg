@@ -1,58 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="500" viewBox="0 0 560 500" role="img" aria-label="AROHAN architecture">
 <style>
   text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+  .d{font-family:Impact,Haettenschweiler,'Arial Narrow Bold','Arial Black',sans-serif;letter-spacing:.5px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .gc{animation:gc 1.8s steps(1) infinite}
+  .gm{animation:gm 1.8s steps(1) infinite}
+  @keyframes gc{0%{transform:translate(-3px,0)}17%{transform:translate(-4px,1px)}33%{transform:translate(-2px,-1px)}50%{transform:translate(-3px,1px)}67%{transform:translate(-5px,0)}83%{transform:translate(-2px,0)}}
+  @keyframes gm{0%{transform:translate(3px,1px)}17%{transform:translate(2px,0)}33%{transform:translate(4px,1px)}50%{transform:translate(3px,-1px)}67%{transform:translate(2px,1px)}83%{transform:translate(5px,0)}}
+  .shake{animation:shake 4.2s steps(1) infinite}
+  @keyframes shake{0%,90%{transform:none}91%{transform:translate(3px,0) skewX(-6deg)}93%{transform:translate(-3px,0)}95%{transform:translate(1px,0) skewX(4deg)}96%{transform:none}}
+  .sl{opacity:0;animation:sl 4.2s steps(1) infinite}
+  .sl2{opacity:0;animation:sl2 4.2s steps(1) infinite}
+  @keyframes sl{0%,90%{opacity:0}91%{opacity:1;transform:translate(16px,0)}93%{opacity:1;transform:translate(-11px,0)}95%{opacity:1;transform:translate(6px,0)}96%,100%{opacity:0}}
+  @keyframes sl2{0%,91%{opacity:0}92%{opacity:1;transform:translate(-14px,0)}94%{opacity:1;transform:translate(9px,0)}95%,100%{opacity:0}}
+  .wob{animation:wob 1.1s steps(1) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes wob{0%{transform:rotate(-2.5deg)}50%{transform:rotate(2deg) scale(1.03)}}
+  .bob{animation:bob 1.4s steps(1) infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s steps(9) .4s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .blink{animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .pulse{animation:pulse 1.2s steps(2) infinite}
+  @keyframes pulse{50%{opacity:.2}}
   .flow{animation:flow 1.6s linear infinite}
-  .pulse{animation:pulse 1.6s ease-in-out infinite}
   @keyframes flow{to{stroke-dashoffset:-36}}
-  @keyframes pulse{50%{opacity:.25}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.draw{stroke-dashoffset:0}}
 </style>
-<clipPath id="c-arohan"><rect width="560" height="500" rx="12"/></clipPath>
-<g clip-path="url(#c-arohan)">
-<rect width="560" height="500" fill="#0d1117"/>
-<rect x="0" y="0" width="560" height="5" fill="#f0883e"/>
-<text x="24" y="50" font-size="28" font-weight="700" fill="#e6edf3">AROHAN</text>
-<rect x="308" y="28" width="228" height="24" rx="12" fill="none" stroke="#f0883e" stroke-opacity=".6"/>
-<text x="422" y="44" font-size="11" font-weight="600" fill="#f0883e" text-anchor="middle" letter-spacing=".5">SMART INDIA HACKATHON 2026</text>
-<text x="24" y="78" font-size="15" fill="#8b949e">Logistics that reroutes before the road</text>
-<text x="24" y="98" font-size="15" fill="#8b949e">closes, built for India's North East</text>
-<defs><marker id="h-arohan" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#f0883e"/></marker></defs>
-<path d="M170,133 C186,133 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-0.00s" d="M170,133 C186,133 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M170,199 C186,199 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-0.37s" d="M170,199 C186,199 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M170,265 C186,265 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-0.74s" d="M170,265 C186,265 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M170,331 C186,331 186,265 201,265" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-1.11s" d="M170,331 C186,331 186,265 201,265" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M280,239 L280,229" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-1.48s" d="M280,239 L280,229" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M355,199 C370,199 370,199 386,199" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-1.85s" d="M355,199 C370,199 370,199 386,199" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M465,225 L465,235" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-2.22s" d="M465,225 L465,235" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<path d="M465,291 C465,329 280,329 280,295" fill="none" stroke="#f0883e" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#h-arohan)"/>
-<path class="flow" style="animation-delay:-2.59s" d="M465,291 C465,329 280,329 280,295" fill="none" stroke="#f0883e" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>
-<g><rect x="20" y="107" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="129" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">IMD</text><text x="95.0" y="147" font-size="11.5" fill="#8b949e" text-anchor="middle">rainfall</text></g>
-<g><rect x="20" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">OpenStreetMap</text><text x="95.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">road geometry</text></g>
-<g><rect x="20" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">SRTM</text><text x="95.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">slope</text></g>
-<g><rect x="20" y="305" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="95.0" y="327" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">NASA FIRMS</text><text x="95.0" y="345" font-size="11.5" fill="#8b949e" text-anchor="middle">fire anomalies</text></g>
-<g><rect x="205" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#f0883e" stroke-opacity="0.7"/><text x="280.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Action card</text><text x="280.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">dispatcher approves</text></g>
-<g><rect x="205" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#f0883e" stroke-opacity="0.7"/><text x="280.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Route risk engine</text><text x="280.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">FastAPI · SQLAlchemy</text></g>
-<g><rect x="390" y="173" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="195" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Driver console</text><text x="465.0" y="213" font-size="11.5" fill="#8b949e" text-anchor="middle">English · Assamese</text></g>
-<g><rect x="390" y="239" width="150" height="52" rx="9" fill="#161b22" stroke="#30363d" stroke-opacity="1"/><text x="465.0" y="261" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="middle">Ground report</text><text x="465.0" y="279" font-size="11.5" fill="#8b949e" text-anchor="middle">confirms the blockage</text></g>
-<rect x="24" y="384" width="92" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="70" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">TypeScript</text>
-<rect x="124" y="384" width="75" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="161" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">FastAPI</text>
-<rect x="207" y="384" width="95" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="254" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">SQLAlchemy</text>
-<rect x="310" y="384" width="77" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="348" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">Pydantic</text>
-<rect x="394" y="384" width="46" height="26" rx="13" fill="#f0883e" fill-opacity=".12" stroke="#f0883e" stroke-opacity=".35"/><text x="417" y="401.5" font-size="12.5" fill="#e6edf3" text-anchor="middle">OSM</text>
-<rect x="24.0" y="428" width="373.7" height="6" rx="3" fill="#3178c6"/>
-<rect x="399.7" y="428" width="120.8" height="6" rx="3" fill="#3572A5"/>
-<rect x="522.5" y="428" width="11.2" height="6" rx="3" fill="#663399"/>
-<text x="24" y="460" font-size="12" fill="#8b949e">TypeScript 73% · Python 24% · CSS 3%</text>
-<text x="536" y="460" font-size="12" fill="#8b949e" text-anchor="end">updated 2 months ago</text>
-<text x="24" y="482" font-size="11.5" fill="#6e7681">Problem SIH26002 · team Navi Yantriks</text>
-<text x="536" y="482" font-size="11.5" fill="#6e7681" text-anchor="end">hasishinfant/AROHAN</text>
+<defs>
+<pattern id="htm" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4.5" cy="4.5" r="2.1" fill="#ff2e88"/></pattern>
+<pattern id="htc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="4.5" cy="4.5" r="1.9" fill="#00e5ff"/></pattern>
+<pattern id="hty" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="1.6" fill="#ffe14d"/></pattern>
+<pattern id="htp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><circle cx="4.5" cy="4.5" r="2" fill="#8b5cf6"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<radialGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<clipPath id="panel"><rect x="1" y="1" width="551" height="491" rx="6"/></clipPath>
+</defs>
+<rect x="8" y="8" width="551" height="491" rx="6" fill="#ffe14d"/>
+<g clip-path="url(#panel)">
+<rect x="1" y="1" width="551" height="491" fill="#12101f"/>
+<mask id="hm3"><circle cx="500" cy="20" r="230" fill="url(#fade)"/></mask><rect x="270" y="-210" width="460" height="460" fill="url(#hty)" mask="url(#hm3)" opacity="0.5"/>
+<clipPath id="b3a"><rect x="-2000" y="-26" width="4000" height="6"/></clipPath><clipPath id="b3b"><rect x="-2000" y="-13" width="4000" height="4"/></clipPath><g transform="translate(24,60) skewX(-7)"><text font-size="36" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs" class="d gc" fill="#00e5ff" opacity=".9">AROHAN</text><text font-size="36" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs" class="d gm" fill="#ff2e88" opacity=".9">AROHAN</text><g class="shake"><text font-size="36" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs" class="d" fill="#f4f1ea" stroke="#0b0a14" stroke-width="1.0" paint-order="stroke">AROHAN</text></g><g clip-path="url(#b3a)"><text font-size="36" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs" class="d sl" fill="#00e5ff">AROHAN</text></g><g clip-path="url(#b3b)"><text font-size="36" text-anchor="start" textLength="108" lengthAdjust="spacingAndGlyphs" class="d sl2" fill="#ffe14d">AROHAN</text></g></g>
+<g transform="rotate(3 434 40)"><g class=""><rect x="343" y="31" width="189" height="25" rx="2" fill="#0b0a14"/><rect x="340" y="28" width="189" height="25" rx="2" fill="#ffe14d" stroke="#0b0a14" stroke-width="2"/><text x="350" y="45.2" class="d" font-size="13" fill="#0b0a14" textLength="169" lengthAdjust="spacingAndGlyphs">SMART INDIA HACKATHON 2026</text></g></g>
+<text x="24" y="88" font-size="14.5" fill="#a9a3c0">Logistics that reroutes before the road</text>
+<text x="24" y="107" font-size="14.5" fill="#a9a3c0">closes, built for India's North East</text>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ffe14d"/></marker></defs>
+<path d="M170,147 C186,147 186,273 201,273" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-0.00s" d="M170,147 C186,147 186,273 201,273" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,209 C186,209 186,273 201,273" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-0.37s" d="M170,209 C186,209 186,273 201,273" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,271 C186,271 186,273 201,273" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-0.74s" d="M170,271 C186,271 186,273 201,273" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M170,333 C186,333 186,273 201,273" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-1.11s" d="M170,333 C186,333 186,273 201,273" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M280,247 L280,237" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-1.48s" d="M280,247 L280,237" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M355,207 C370,207 370,207 386,207" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-1.85s" d="M355,207 C370,207 370,207 386,207" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M465,233 L465,243" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-2.22s" d="M465,233 L465,243" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<path d="M465,299 C465,337 280,337 280,303" fill="none" stroke="#ffe14d" stroke-opacity=".4" stroke-width="1.8" stroke-dasharray="5 5" marker-end="url(#h)"/>
+<path class="flow" style="animation-delay:-2.59s" d="M465,299 C465,337 280,337 280,303" fill="none" stroke="#ffe14d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>
+<g><rect x="20" y="121" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="95.0" y="143" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">IMD</text><text x="95.0" y="161" font-size="11.5" fill="#a9a3c0" text-anchor="middle">rainfall</text></g>
+<g><rect x="20" y="183" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="95.0" y="205" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">OpenStreetMap</text><text x="95.0" y="223" font-size="11.5" fill="#a9a3c0" text-anchor="middle">road geometry</text></g>
+<g><rect x="20" y="245" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="95.0" y="267" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">SRTM</text><text x="95.0" y="285" font-size="11.5" fill="#a9a3c0" text-anchor="middle">slope</text></g>
+<g><rect x="20" y="307" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="95.0" y="329" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">NASA FIRMS</text><text x="95.0" y="347" font-size="11.5" fill="#a9a3c0" text-anchor="middle">fire anomalies</text></g>
+<g><rect x="209" y="185" width="150" height="52" rx="3" fill="#ffe14d"/><rect x="205" y="181" width="150" height="52" rx="3" fill="#1a1630" stroke="#f4f1ea" stroke-width="1.6"/><text x="280.0" y="203" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Action card</text><text x="280.0" y="221" font-size="11.5" fill="#a9a3c0" text-anchor="middle">dispatcher approves</text></g>
+<g><rect x="209" y="251" width="150" height="52" rx="3" fill="#ffe14d"/><rect x="205" y="247" width="150" height="52" rx="3" fill="#1a1630" stroke="#f4f1ea" stroke-width="1.6"/><text x="280.0" y="269" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Route risk engine</text><text x="280.0" y="287" font-size="11.5" fill="#a9a3c0" text-anchor="middle">FastAPI · SQLAlchemy</text></g>
+<g><rect x="390" y="181" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="465.0" y="203" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Driver console</text><text x="465.0" y="221" font-size="11.5" fill="#a9a3c0" text-anchor="middle">English · Assamese</text></g>
+<g><rect x="390" y="247" width="150" height="52" rx="3" fill="#1a1630" stroke="#2e2846" stroke-width="1.6"/><text x="465.0" y="269" font-size="14" font-weight="700" fill="#f4f1ea" text-anchor="middle">Ground report</text><text x="465.0" y="287" font-size="11.5" fill="#a9a3c0" text-anchor="middle">confirms the blockage</text></g>
+<g transform="rotate(-2 64 394)"><g class=""><rect x="27" y="385" width="81" height="25" rx="2" fill="#0b0a14"/><rect x="24" y="382" width="81" height="25" rx="2" fill="#ffe14d" stroke="#0b0a14" stroke-width="2"/><text x="32" y="399.2" class="d" font-size="13" fill="#0b0a14" textLength="65" lengthAdjust="spacingAndGlyphs">TYPESCRIPT</text></g></g>
+<g transform="rotate(1.5 148 394)"><g class=""><rect x="120" y="385" width="62" height="25" rx="2" fill="#0b0a14"/><rect x="117" y="382" width="62" height="25" rx="2" fill="#f4f1ea" stroke="#0b0a14" stroke-width="2"/><text x="125" y="399.2" class="d" font-size="13" fill="#0b0a14" textLength="46" lengthAdjust="spacingAndGlyphs">FASTAPI</text></g></g>
+<g transform="rotate(-1 231 394)"><g class=""><rect x="194" y="385" width="81" height="25" rx="2" fill="#0b0a14"/><rect x="190" y="382" width="81" height="25" rx="2" fill="#ffe14d" stroke="#0b0a14" stroke-width="2"/><text x="198" y="399.2" class="d" font-size="13" fill="#0b0a14" textLength="65" lengthAdjust="spacingAndGlyphs">SQLALCHEMY</text></g></g>
+<g transform="rotate(2 318 394)"><g class=""><rect x="286" y="385" width="68" height="25" rx="2" fill="#0b0a14"/><rect x="284" y="382" width="68" height="25" rx="2" fill="#f4f1ea" stroke="#0b0a14" stroke-width="2"/><text x="292" y="399.2" class="d" font-size="13" fill="#0b0a14" textLength="52" lengthAdjust="spacingAndGlyphs">PYDANTIC</text></g></g>
+<g transform="rotate(-2 381 394)"><g class=""><rect x="366" y="385" width="36" height="25" rx="2" fill="#0b0a14"/><rect x="364" y="382" width="36" height="25" rx="2" fill="#ffe14d" stroke="#0b0a14" stroke-width="2"/><text x="372" y="399.2" class="d" font-size="13" fill="#0b0a14" textLength="20" lengthAdjust="spacingAndGlyphs">OSM</text></g></g>
+<rect x="24.0" y="428" width="367.5" height="7" fill="#3178c6" stroke="#0b0a14" stroke-width="1"/>
+<rect x="394.5" y="428" width="118.2" height="7" fill="#3572A5" stroke="#0b0a14" stroke-width="1"/>
+<rect x="515.7" y="428" width="10.0" height="7" fill="#663399" stroke="#0b0a14" stroke-width="1"/>
+<text x="24" y="458" font-size="12" fill="#a9a3c0">TypeScript 73% · Python 24% · CSS 3%</text>
+<text x="529" y="458" font-size="12" fill="#a9a3c0" text-anchor="end">updated 2 months ago</text>
+<text x="24" y="478" font-size="11.5" fill="#6f6a88">Problem SIH26002 · team Navi Yantriks</text>
+<text x="529" y="478" font-size="11.5" fill="#6f6a88" text-anchor="end">hasishinfant/AROHAN</text>
+<rect x="0" y="0" width="560" height="6" fill="#ffe14d" opacity=".12"><animateTransform attributeName="transform" type="translate" values="0 40;0 310;0 150;0 425;0 75;0 250;0 360;0 200" dur="2.4s" calcMode="discrete" repeatCount="indefinite"/></rect>
+<rect x="1" y="1" width="551" height="491" fill="url(#scan)"/>
 </g>
-<rect x=".5" y=".5" width="559" height="499" rx="12" fill="none" stroke="#30363d"/>
+<rect x="1" y="1" width="551" height="491" rx="6" fill="none" stroke="#f4f1ea" stroke-width="2.5"/>
 </svg>

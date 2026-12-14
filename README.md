@@ -1,14 +1,13 @@
-<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder">
+<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder. 2× hackathon winner, 6× grand finalist, NVIDIA 6G Developer Program.">
 
 I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, built for the moment they have to work for a real person.
 
-**2× hackathon winner · 6× hackathon grand finalist · NVIDIA 6G Developer Program member**<br>
 Co-lead of SIG Web App & UI/UX at Alliance University · I run TechFirst, my own tech community
 
 **Open to** SDE and full-stack internships, hackathon teams and project collaborations · B.Tech CSE, class of 2028<br>
 [Email](mailto:hasbtech28edu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hasish-infant) · [X](https://x.com/fanta_optimus)
 
-## What I've built
+<img src="./assets/headers/built.svg" width="100%" alt="#01 What I've built">
 
 <table>
 <tr>
@@ -35,11 +34,10 @@ Co-lead of SIG Web App & UI/UX at Alliance University · I run TechFirst, my own
 
 **More:** [OceanRaksha AI](https://github.com/AdvayaBGSCET/team-momentum), sea-safety advisories for fishermen in four languages · [AssetFlow](https://github.com/hasishinfant/Assestflow), an asset ERP drawn as a live digital twin
 
-## Toolbox
+<img src="./assets/headers/toolbox.svg" width="100%" alt="#02 Toolbox">
+<img src="./assets/toolbox.svg" width="100%" alt="Languages: TypeScript, JavaScript, Python, Java, C++. Build: React, Next.js, Vite, Node.js, Express, FastAPI. Data and cloud: PostgreSQL, Prisma, DynamoDB, AWS Lambda, Docker, Vercel. AI: multi-agent LLMs, Groq, prompt-injection defence, ML risk scoring.">
 
-TypeScript · JavaScript · Python · Java · C++ · React · Next.js · Node.js · Express · FastAPI · PostgreSQL · Prisma · AWS Lambda · DynamoDB · Docker · Vercel
-
-## Live from my commits
+<img src="./assets/headers/activity.svg" width="100%" alt="#03 Live from my commits">
 
 <img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
 

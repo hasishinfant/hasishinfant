@@ -18,19 +18,20 @@ import os
 import urllib.request
 from xml.sax.saxutils import escape
 
-BG, BORDER, NODE = "#0d1117", "#30363d", "#161b22"
-TEXT, MUTED, DIM = "#e6edf3", "#8b949e", "#6e7681"
-FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
+from theme import (CYAN, DIM, INK, LINE, MAG, MUTED, PANEL2, PAPER, PURP, YEL, glitch, glitch_bar,
+                   halftone, sticker, svg, text_w)
+
 W, H = 560, 500
+OFF = 7                          # comic shadow offset; the panel's right edge is W - OFF
 BOX_W, BOX_H = 150, 52
 COL_X = [20, 205, 390]          # left edge of each diagram column
-DIAG_TOP, DIAG_BOTTOM = 112, 352
+DIAG_TOP, DIAG_BOTTOM = 120, 360
 
 # Each node is (label, sublabel). Edges join (column, row) pairs; an edge from
 # a later column back to an earlier one is drawn as a dashed feedback loop.
 PROJECTS = [
     dict(
-        slug="satya", repo="hasishinfant/satya", accent="#a371f7",
+        slug="satya", repo="hasishinfant/satya", accent=MAG, dots="htm",
         name="Satya", badge="LIVE",
         tagline=["AI research desk for Indian stocks that", "cites every claim and can't be fooled"],
         cols=[
@@ -44,7 +45,7 @@ PROJECTS = [
         result="PromptWaves by jsmyn.labs",
     ),
     dict(
-        slug="travelsphere", repo="hasishinfant/travelsphere", accent="#39c5cf",
+        slug="travelsphere", repo="hasishinfant/travelsphere", accent=CYAN, dots="htc",
         name="TravelSphere", badge="TOP 52 · VOYAGEHACK 3.0",
         tagline=["Trip planning that tells you whether", "a destination is safe right now"],
         cols=[
@@ -58,7 +59,7 @@ PROJECTS = [
         result="TBO VoyageHack 3.0",
     ),
     dict(
-        slug="arohan", repo="hasishinfant/AROHAN", accent="#f0883e",
+        slug="arohan", repo="hasishinfant/AROHAN", accent=YEL, dots="hty",
         name="AROHAN", badge="SMART INDIA HACKATHON 2026",
         tagline=["Logistics that reroutes before the road", "closes, built for India's North East"],
         cols=[
@@ -72,7 +73,7 @@ PROJECTS = [
         result="Problem SIH26002 · team Navi Yantriks",
     ),
     dict(
-        slug="opportunex", repo="hasishinfant/OpportuneX-ai", accent="#db61a2",
+        slug="opportunex", repo="hasishinfant/OpportuneX-ai", accent=PURP, dots="htp",
         name="OpportuneX", badge="LIVE",
         tagline=["AI career copilot that matches your skills", "to hackathons and internships"],
         cols=[
@@ -126,15 +127,10 @@ def ago(when, now):
     return f"updated {days // 30} months ago"
 
 
-def text_w(s, size):
-    """Rough rendered width of s; good enough to size chips and badges."""
-    return sum(0.68 if c.isupper() or c.isdigit() else 0.55 for c in s) * size
-
-
 def node_pos(cols):
     pos = {}
     for c, col in enumerate(cols):
-        gap = 14
+        gap = 10 if len(col) > 3 else 14
         total = len(col) * BOX_H + (len(col) - 1) * gap
         y0 = DIAG_TOP + (DIAG_BOTTOM - DIAG_TOP - total) / 2
         for r in range(len(col)):
@@ -162,81 +158,67 @@ def edge_path(a, b, pos):
 
 def card(p, stats, now):
     a = p["accent"]
+    right = W - OFF - 24
     pos = node_pos(p["cols"])
-    out = []
+    out = [halftone(500, 20, 230, p["dots"], .5)]
 
-    # header
-    out.append(f'<rect x="0" y="0" width="{W}" height="5" fill="{a}"/>')
-    out.append(f'<text x="24" y="50" font-size="28" font-weight="700" fill="{TEXT}">{escape(p["name"])}</text>')
-    bw = text_w(p["badge"], 11) + len(p["badge"]) * 0.6 + (34 if p["badge"] == "LIVE" else 22)
-    bx = W - 24 - bw
+    # header: glitch title, sticker badge, tagline
+    name = p["name"].upper()
+    out.append(glitch(24, 60, name, 36, length=len(name) * 36 * .5))
     live = p["badge"] == "LIVE"
-    out.append(f'<rect x="{bx:.0f}" y="28" width="{bw:.0f}" height="24" rx="12" fill="none" stroke="{a}" stroke-opacity=".6"/>')
-    if live:
-        out.append(f'<circle class="pulse" cx="{bx + 14:.0f}" cy="40" r="4" fill="#3fb950"/>')
-        out.append(f'<text x="{bx + 24:.0f}" y="44" font-size="11" font-weight="600" fill="{a}" letter-spacing=".5">LIVE</text>')
-    else:
-        out.append(f'<text x="{bx + bw / 2:.0f}" y="44" font-size="11" font-weight="600" fill="{a}" text-anchor="middle" letter-spacing=".5">{escape(p["badge"])}</text>')
+    bw = text_w(p["badge"], 13, display=True) + 20 + (14 if live else 0)
+    badge, _ = sticker(right - bw, 28, p["badge"], size=13, fill=CYAN if live else YEL, rot=3,
+                       dot="#3fb950" if live else None)
+    out.append(badge)
     for i, line in enumerate(p["tagline"]):
-        out.append(f'<text x="24" y="{78 + i * 20}" font-size="15" fill="{MUTED}">{escape(line)}</text>')
+        out.append(f'<text x="24" y="{88 + i * 19}" font-size="14.5" fill="{MUTED}">{escape(line)}</text>')
 
-    # edges under nodes; a dim base line plus a dashed copy that flows
-    out.append(f'<defs><marker id="h-{p["slug"]}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+    # edges under nodes: a dim base line plus a dashed copy that flows
+    out.append(f'<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
                f'<path d="M0,0 L8,4 L0,8 z" fill="{a}"/></marker></defs>')
     for i, (s, t) in enumerate(p["edges"]):
         d, back = edge_path(s, t, pos)
         dash = ' stroke-dasharray="5 5"' if back else ""
-        out.append(f'<path d="{d}" fill="none" stroke="{a}" stroke-opacity=".35" stroke-width="1.5"{dash} marker-end="url(#h-{p["slug"]})"/>')
-        out.append(f'<path class="flow" style="animation-delay:-{i * .37:.2f}s" d="{d}" fill="none" stroke="{a}" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 16"/>')
+        out.append(f'<path d="{d}" fill="none" stroke="{a}" stroke-opacity=".4" stroke-width="1.8"{dash} marker-end="url(#h)"/>')
+        out.append(f'<path class="flow" style="animation-delay:-{i * .37:.2f}s" d="{d}" fill="none" stroke="{a}" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="2 16"/>')
 
-    # nodes
+    # nodes: the core column gets the hard accent shadow
     for (c, r), (x, y) in pos.items():
         label, sub = p["cols"][c][r]
-        out.append('<g>'
-                   f'<rect x="{x}" y="{y:.0f}" width="{BOX_W}" height="{BOX_H}" rx="9" fill="{NODE}" stroke="{a if c == 1 else BORDER}" stroke-opacity="{.7 if c == 1 else 1}"/>'
-                   f'<text x="{x + BOX_W / 2}" y="{y + 22:.0f}" font-size="14" font-weight="600" fill="{TEXT}" text-anchor="middle">{escape(label)}</text>'
+        core = c == 1
+        shadow = f'<rect x="{x + 4}" y="{y + 4:.0f}" width="{BOX_W}" height="{BOX_H}" rx="3" fill="{a}"/>' if core else ""
+        out.append(f'<g>{shadow}'
+                   f'<rect x="{x}" y="{y:.0f}" width="{BOX_W}" height="{BOX_H}" rx="3" fill="{PANEL2}" stroke="{PAPER if core else LINE}" stroke-width="1.6"/>'
+                   f'<text x="{x + BOX_W / 2}" y="{y + 22:.0f}" font-size="14" font-weight="700" fill="{PAPER}" text-anchor="middle">{escape(label)}</text>'
                    f'<text x="{x + BOX_W / 2}" y="{y + 40:.0f}" font-size="11.5" fill="{MUTED}" text-anchor="middle">{escape(sub)}</text></g>')
 
-    # stack chips
-    x, y = 24, 384
-    for name in p["stack"]:
-        cw = text_w(name, 12.5) + 20
-        if x + cw > W - 24:
+    # stack as stickers
+    x, y = 24, 382
+    for i, item in enumerate(p["stack"]):
+        t = item.upper()
+        w = text_w(t, 13, display=True) + 16
+        if x + w > right:
             break
-        out.append(f'<rect x="{x:.0f}" y="{y}" width="{cw:.0f}" height="26" rx="13" fill="{a}" fill-opacity=".12" stroke="{a}" stroke-opacity=".35"/>'
-                   f'<text x="{x + cw / 2:.0f}" y="{y + 17.5}" font-size="12.5" fill="{TEXT}" text-anchor="middle">{escape(name)}</text>')
-        x += cw + 8
+        st_svg, _ = sticker(x, y, t, size=13, fill=a if i % 2 == 0 else PAPER, color=INK,
+                            rot=(-2, 1.5, -1, 2)[i % 4], pad=8)
+        out.append(st_svg)
+        x += w + 12
 
     # live stats: language bar + footer
     st = stats.get(p["slug"]) if stats else None
     if st and st["langs"]:
-        bx, bwid = 24, W - 48
-        for name, color, share in st["langs"]:
+        bx, bwid = 24, right - 24
+        for lname, color, share in st["langs"]:
             seg = bwid * share
-            out.append(f'<rect x="{bx:.1f}" y="428" width="{max(seg - 2, 1):.1f}" height="6" rx="3" fill="{color}"/>')
+            out.append(f'<rect x="{bx:.1f}" y="428" width="{max(seg - 3, 1):.1f}" height="7" fill="{color}" stroke="{INK}" stroke-width="1"/>')
             bx += seg
-        legend = " · ".join(f"{n} {s * 100:.0f}%" for n, _, s in st["langs"])
-        out.append(f'<text x="24" y="460" font-size="12" fill="{MUTED}">{escape(legend)}</text>')
-        out.append(f'<text x="{W - 24}" y="460" font-size="12" fill="{MUTED}" text-anchor="end">{ago(st["pushed"], now)}</text>')
-    out.append(f'<text x="24" y="482" font-size="11.5" fill="{DIM}">{escape(p["result"])}</text>')
-    out.append(f'<text x="{W - 24}" y="482" font-size="11.5" fill="{DIM}" text-anchor="end">{escape(p["repo"])}</text>')
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(p["name"])} architecture">
-<style>
-  text{{font-family:{FONT}}}
-  .flow{{animation:flow 1.6s linear infinite}}
-  .pulse{{animation:pulse 1.6s ease-in-out infinite}}
-  @keyframes flow{{to{{stroke-dashoffset:-36}}}}
-  @keyframes pulse{{50%{{opacity:.25}}}}
-  @media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>
-<clipPath id="c-{p["slug"]}"><rect width="{W}" height="{H}" rx="12"/></clipPath>
-<g clip-path="url(#c-{p["slug"]})">
-<rect width="{W}" height="{H}" fill="{BG}"/>
-{chr(10).join(out)}
-</g>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{BORDER}"/>
-</svg>'''
+        legend = " · ".join(f"{n} {sh * 100:.0f}%" for n, _, sh in st["langs"])
+        out.append(f'<text x="24" y="458" font-size="12" fill="{MUTED}">{escape(legend)}</text>')
+        out.append(f'<text x="{right}" y="458" font-size="12" fill="{MUTED}" text-anchor="end">{ago(st["pushed"], now)}</text>')
+    out.append(f'<text x="24" y="478" font-size="11.5" fill="{DIM}">{escape(p["result"])}</text>')
+    out.append(f'<text x="{right}" y="478" font-size="11.5" fill="{DIM}" text-anchor="end">{escape(p["repo"])}</text>')
+    out.append(glitch_bar(W, H, a))
+    return svg(W, H, "\n".join(out), f'{p["name"]} architecture', shadow=a, off=OFF)
 
 
 def main():
