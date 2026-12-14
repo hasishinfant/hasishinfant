@@ -21,16 +21,16 @@ CSS = f"""
   text{{font-family:{BODY}}}
   .d{{font-family:{DISPLAY};letter-spacing:.5px}}
   .mono{{font-family:{MONO}}}
-  .gc{{animation:gc 1.8s steps(1) infinite}}
-  .gm{{animation:gm 1.8s steps(1) infinite}}
-  @keyframes gc{{0%{{transform:translate(-3px,0)}}17%{{transform:translate(-4px,1px)}}33%{{transform:translate(-2px,-1px)}}50%{{transform:translate(-3px,1px)}}67%{{transform:translate(-5px,0)}}83%{{transform:translate(-2px,0)}}}}
-  @keyframes gm{{0%{{transform:translate(3px,1px)}}17%{{transform:translate(2px,0)}}33%{{transform:translate(4px,1px)}}50%{{transform:translate(3px,-1px)}}67%{{transform:translate(2px,1px)}}83%{{transform:translate(5px,0)}}}}
-  .shake{{animation:shake 4.2s steps(1) infinite}}
-  @keyframes shake{{0%,90%{{transform:none}}91%{{transform:translate(3px,0) skewX(-6deg)}}93%{{transform:translate(-3px,0)}}95%{{transform:translate(1px,0) skewX(4deg)}}96%{{transform:none}}}}
-  .sl{{opacity:0;animation:sl 4.2s steps(1) infinite}}
-  .sl2{{opacity:0;animation:sl2 4.2s steps(1) infinite}}
-  @keyframes sl{{0%,90%{{opacity:0}}91%{{opacity:1;transform:translate(16px,0)}}93%{{opacity:1;transform:translate(-11px,0)}}95%{{opacity:1;transform:translate(6px,0)}}96%,100%{{opacity:0}}}}
-  @keyframes sl2{{0%,91%{{opacity:0}}92%{{opacity:1;transform:translate(-14px,0)}}94%{{opacity:1;transform:translate(9px,0)}}95%,100%{{opacity:0}}}}
+  .gc{{animation:gc 8s steps(1) infinite}}
+  .gm{{animation:gm 8s steps(1) infinite}}
+  @keyframes gc{{0%,88%{{transform:translate(-2px,0)}}89%{{transform:translate(-6px,1px)}}91%{{transform:translate(-1px,-1px)}}93%{{transform:translate(-4px,0)}}95%,100%{{transform:translate(-2px,0)}}}}
+  @keyframes gm{{0%,88%{{transform:translate(2px,0)}}89%{{transform:translate(5px,1px)}}91%{{transform:translate(1px,0)}}93%{{transform:translate(4px,-1px)}}95%,100%{{transform:translate(2px,0)}}}}
+  .shake{{animation:shake 8s steps(1) infinite}}
+  @keyframes shake{{0%,89%{{transform:none}}90%{{transform:translate(3px,0) skewX(-6deg)}}92%{{transform:translate(-2px,0)}}94%{{transform:none}}}}
+  .sl{{opacity:0;animation:sl 8s steps(1) infinite}}
+  .sl2{{opacity:0;animation:sl2 8s steps(1) infinite}}
+  @keyframes sl{{0%,89%{{opacity:0}}90%{{opacity:1;transform:translate(14px,0)}}92%{{opacity:1;transform:translate(-9px,0)}}94%,100%{{opacity:0}}}}
+  @keyframes sl2{{0%,90%{{opacity:0}}91%{{opacity:1;transform:translate(-12px,0)}}93%{{opacity:1;transform:translate(7px,0)}}94%,100%{{opacity:0}}}}
   .wob{{animation:wob 1.1s steps(1) infinite;transform-box:fill-box;transform-origin:center}}
   @keyframes wob{{0%{{transform:rotate(-2.5deg)}}50%{{transform:rotate(2deg) scale(1.03)}}}}
   .bob{{animation:bob 1.4s steps(1) infinite;transform-box:fill-box;transform-origin:center}}
@@ -61,7 +61,7 @@ def defs(w, h):
 <pattern id="htc" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><circle cx="4.5" cy="4.5" r="1.9" fill="{CYAN}"/></pattern>
 <pattern id="hty" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="1.6" fill="{YEL}"/></pattern>
 <pattern id="htp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><circle cx="4.5" cy="4.5" r="2" fill="{PURP}"/></pattern>
-<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".035"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#fff" opacity=".02"/></pattern>
 <radialGradient id="fade"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <clipPath id="panel"><rect x="1" y="1" width="{w}" height="{h}" rx="6"/></clipPath>
 </defs>"""
@@ -78,19 +78,19 @@ def halftone(cx, cy, r, pattern="htm", opacity=1):
             f'<rect x="{cx - r}" y="{cy - r}" width="{2 * r}" height="{2 * r}" fill="url(#{pattern})" mask="url(#{m})" opacity="{opacity}"/>')
 
 
-def svg(w, h, inner, label, shadow=MAG, off=7):
-    """Comic panel: hard offset shadow, ink panel, scanlines, paper border."""
+def svg(w, h, inner, label, shadow=MAG, off=5):
+    """Panel with a soft offset shadow in the accent colour and a thin border."""
     pw, ph = w - off - 2, h - off - 2
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(label)}">
 <style>{CSS}</style>
 {defs(pw, ph)}
-<rect x="{off + 1}" y="{off + 1}" width="{pw}" height="{ph}" rx="6" fill="{shadow}"/>
+<rect x="{off + 1}" y="{off + 1}" width="{pw}" height="{ph}" rx="6" fill="{shadow}" opacity=".45"/>
 <g clip-path="url(#panel)">
 <rect x="1" y="1" width="{pw}" height="{ph}" fill="{PANEL}"/>
 {inner}
 <rect x="1" y="1" width="{pw}" height="{ph}" fill="url(#scan)"/>
 </g>
-<rect x="1" y="1" width="{pw}" height="{ph}" rx="6" fill="none" stroke="{PAPER}" stroke-width="2.5"/>
+<rect x="1" y="1" width="{pw}" height="{ph}" rx="6" fill="none" stroke="{LINE}" stroke-width="1.5"/>
 </svg>'''
 
 

@@ -26,6 +26,7 @@ from xml.sax.saxutils import escape
 
 # ---------------------------------------------------------------- palette
 import theme
+import tiny_me
 
 BG, PANEL, BORDER = theme.PANEL, theme.PANEL, theme.LINE
 TEXT, MUTED, DIM = theme.PAPER, theme.MUTED, theme.DIM
@@ -166,11 +167,10 @@ CARD_SHADOWS = {"Contributions in 3D": theme.MAG, "Monthly build": theme.CYAN,
 def card(h, inner, title, subtitle="", extra_css=""):
     shadow = CARD_SHADOWS.get(title, theme.MAG)
     dots = {theme.MAG: "htm", theme.CYAN: "htc", theme.YEL: "hty", theme.PURP: "htp"}[shadow]
-    head = title.upper()
-    body = (theme.halftone(W - 80, 10, 220, dots, .45)
-            + theme.glitch(28, 44, head, 24, length=len(head) * 24 * .5)
+    body = (theme.halftone(W - 80, 10, 220, dots, .2)
+            + f'<text x="28" y="40" font-size="17" font-weight="600" fill="{TEXT}">{escape(title)}</text>'
             + f'<text x="{W - 34}" y="38" font-size="12" fill="{DIM}" text-anchor="end">{escape(subtitle)}</text>'
-            + inner + theme.glitch_bar(W, h, shadow))
+            + inner)
     out = theme.svg(W, h, body, title, shadow=shadow, off=6)
     css = """
   .drop{animation:drop .55s steps(6) both}
@@ -263,6 +263,7 @@ def build(s, data):
     bw, bh, gap = 34, 11, 2
     x0, base = 40, 250
     towers = []
+    geo = []
     t = 0.2
     for i, ((y, m), v) in enumerate(months):
         x = x0 + i * 47
@@ -276,7 +277,9 @@ def build(s, data):
                           f'<rect x="{x}" y="{by}" width="{bw}" height="{bh}" rx="2" fill="{col}"/>'
                           f'<rect x="{x}" y="{by}" width="{bw}" height="2.5" rx="1" fill="#ffffff" opacity=".18"/></g>')
         t += .08 + nb * .02
-        label_y = base - nb * (bh + gap) - 8
+        roof = base - nb * (bh + gap)
+        geo.append((x + bw / 2, roof, nb))
+        label_y = roof - 8 - (tiny_me.SPRITE_H + 4 if is_now else 0)
         towers.append("".join(bricks)
                       + f'<text x="{x + bw / 2}" y="{label_y}" font-size="11.5" fill="{TEXT if v else DIM}" text-anchor="middle" class="fade" style="animation-delay:{t:.2f}s">{v}</text>'
                       + f'<text x="{x + bw / 2}" y="{base + 18}" font-size="11.5" fill="{TEXT if is_now else MUTED}" text-anchor="middle" font-weight="{600 if is_now else 400}">{MONTHS[m - 1]}</text>')
@@ -326,7 +329,8 @@ def build(s, data):
     summary = "".join(
         f'<text x="40" y="{base + 78 + i * 22}" font-size="14" fill="{TEXT if i == 0 else MUTED}" class="fade" style="animation-delay:{t + 1.1 + i * .35:.2f}s">{escape(l)}</text>'
         for i, l in enumerate(lines))
-    return card(h, "".join(towers) + legend + week_head + "".join(week_towers) + summary,
+    me, _ = tiny_me.layer(geo, base, begin=round(t + .4, 1))
+    return card(h, "".join(towers) + legend + week_head + "".join(week_towers) + summary + me,
                 "Monthly build", "every brick is real work, rebuilt every 6 hours")
 
 
@@ -426,11 +430,33 @@ def habits(s, data):
     return card(h, inner, "Coding habits", "by weekday, last 12 months")
 
 
+def write_now(path, s, data):
+    """Rewrite the README's 'Now' line from this month's real activity."""
+    start, end = "<!--now:start-->", "<!--now:end-->"
+    text = open(path, encoding="utf-8").read()
+    if start not in text or end not in text:
+        return
+    month = MONTHS[s["today"].month - 1]
+    total = sum(v for _, v in s["this_month"])
+    days = sum(1 for _, v in s["this_month"] if v)
+    tops = [r for r in data.get("month_top_repos", []) if r[1] > 0][:2]
+    line = f"{month} so far: **{total} contributions** across {days} active day{'s' if days != 1 else ''}"
+    if tops:
+        named = " and ".join(f"[{n}](https://github.com/{data['login']}/{n}) ({c} commits)" for n, c in tops)
+        line += f", mostly {named}"
+    line += "."
+    a, b = text.index(start) + len(start), text.index(end)
+    new = text[:a] + "\n" + line + "\n" + text[b:]
+    if new != text:
+        open(path, "w", encoding="utf-8").write(new)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--login", default="hasishinfant")
     ap.add_argument("--fixture")
     ap.add_argument("--out", default="metrics")
+    ap.add_argument("--readme", help="README to refresh between <!--now:start--> and <!--now:end-->")
     args = ap.parse_args()
     if args.fixture:
         data = load_fixture(args.fixture)
@@ -444,6 +470,8 @@ def main():
     for name, fn in (("dashboard", dashboard), ("build", build), ("pulse", pulse), ("habits", habits)):
         with open(os.path.join(args.out, f"{name}.svg"), "w") as f:
             f.write(fn(s, data))
+    if args.readme and os.path.exists(args.readme):
+        write_now(args.readme, s, data)
     print(f"{s['total']} contributions, {s['active_days']} active days -> {args.out}/")
 
 

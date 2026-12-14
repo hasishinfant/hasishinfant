@@ -1,53 +1,69 @@
-<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder. 2× hackathon winner, 6× grand finalist, NVIDIA 6G Developer Program.">
+<img src="./assets/hero.svg" width="100%" alt="Hasish Infant, full-stack AI builder, Bengaluru, class of 2028">
 
-I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, built for the moment they have to work for a real person.
-
-Co-lead of SIG Web App & UI/UX at Alliance University · I run TechFirst, my own tech community
+I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, and I care most about the moment they have to work for a real person: a fisherman deciding whether to go out, a dispatcher rerouting a truck through the hills, a first-time investor holding a stock tip.
 
 **Open to** SDE and full-stack internships, hackathon teams and project collaborations · B.Tech CSE, class of 2028<br>
 [Email](mailto:hasbtech28edu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hasish-infant) · [X](https://x.com/fanta_optimus)
 
-<img src="./assets/headers/built.svg" width="100%" alt="#01 What I've built">
+## Track record
+
+- **3rd place (bronze)**: Microsoft Club hackathon, Alliance University
+- **4th place**: PromptWaves by jsmyn.labs, with [Satya](https://github.com/hasishinfant/satya)
+- **Top 52 nationally**: TBO VoyageHack 3.0, with [TravelSphere](https://github.com/hasishinfant/travelsphere)
+- **Grand finalist** at 6 hackathons
+- NVIDIA 6G Developer Program member · Co-lead of SIG Web App & UI/UX at Alliance University · I run TechFirst, my own tech community
+
+## What I've built
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/hasishinfant/satya"><img src="./projects/satya.svg" width="100%" alt="Satya: market data, filings and news pass a prompt-injection quarantine, then bull, bear and skeptic agents debate, a judge checks every quote in code, and the output is a cited memo with a calibrated forecast. React, FastAPI, pandas, Groq LLMs, Vercel."></a>
-<p align="center"><sub><a href="https://github.com/hasishinfant/satya">Code</a> · <a href="https://satya-sage.vercel.app/">Live app</a></sub></p>
+<a href="https://github.com/hasishinfant/satya"><img src="./projects/satya.svg" width="100%" alt="Satya architecture: market data, filings and news pass a prompt-injection quarantine, then bull, bear and skeptic agents debate, a judge checks every quote in code, and the output is a cited memo with a calibrated forecast."></a>
+<sub><b>Hardest part:</b> stopping agents from believing rumours or obeying instructions hidden in PDFs. Every quoted line is checked against its source in code, and documents are screened before any model reads them, all within Groq's free-tier rate limits.</sub><br>
+<sub><a href="https://github.com/hasishinfant/satya">Code</a> · <a href="https://satya-sage.vercel.app/">Live app</a></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/hasishinfant/travelsphere"><img src="./projects/travelsphere.svg" width="100%" alt="TravelSphere: live data from Open-Meteo, GDACS and USGS feeds a FastAPI risk service with an ML pipeline, behind an Express API, producing a safety score from 8 factors and a trip planner. Top 52 at TBO VoyageHack 3.0."></a>
-<p align="center"><sub><a href="https://github.com/hasishinfant/travelsphere">Code</a> · <a href="https://hasishinfant.github.io/travelsphere/">Live app</a></sub></p>
+<a href="https://github.com/hasishinfant/travelsphere"><img src="./projects/travelsphere.svg" width="100%" alt="TravelSphere architecture: live data from Open-Meteo, GDACS and USGS feeds a FastAPI risk service with an ML pipeline, behind an Express API, producing a safety score from 8 factors and a trip planner."></a>
+<sub><b>Hardest part:</b> live hazard feeds are slow and flaky. One slow provider used to stall every assessment; now the risk service serves recent copies, and never passes off hours-old weather as current.</sub><br>
+<sub><a href="https://github.com/hasishinfant/travelsphere">Code</a> · <a href="https://hasishinfant.github.io/travelsphere/">Live app</a></sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/hasishinfant/AROHAN"><img src="./projects/arohan.svg" width="100%" alt="AROHAN: IMD rainfall, OpenStreetMap roads, SRTM slope and NASA FIRMS fire data feed a route risk engine; it raises an action card for the dispatcher, the reroute reaches the driver console, and the driver's ground report feeds back into the engine. Smart India Hackathon 2026."></a>
-<p align="center"><sub><a href="https://github.com/hasishinfant/AROHAN">Code</a></sub></p>
+<a href="https://github.com/hasishinfant/AROHAN"><img src="./projects/arohan.svg" width="100%" alt="AROHAN architecture: IMD rainfall, OpenStreetMap roads, SRTM slope and NASA FIRMS fire data feed a route risk engine; it raises an action card for the dispatcher, the reroute reaches the driver console, and the driver's ground report feeds back into the engine."></a>
+<sub><b>Hardest part:</b> turning scattered government and satellite feeds (IMD, NESAC, NASA FIRMS) into one route-risk score a dispatcher can act on, and closing the loop with reports from drivers on the ground.</sub><br>
+<sub><a href="https://github.com/hasishinfant/AROHAN">Code</a></sub>
 </td>
 <td width="50%" valign="top">
-<a href="https://github.com/hasishinfant/OpportuneX-ai"><img src="./projects/opportunex.svg" width="100%" alt="OpportuneX: a resume and listed opportunities go through API Gateway to AWS Lambda with DynamoDB, returning ranked matches with reasons, a learning path for skill gaps and a proposal draft."></a>
-<p align="center"><sub><a href="https://github.com/hasishinfant/OpportuneX-ai">Code</a> · <a href="https://opportune-x-ai.vercel.app">Live app</a></sub></p>
+<a href="https://github.com/hasishinfant/OpportuneX-ai"><img src="./projects/opportunex.svg" width="100%" alt="OpportuneX architecture: a resume and listed opportunities go through API Gateway to AWS Lambda with DynamoDB, returning ranked matches with reasons, a learning path for skill gaps and a proposal draft."></a>
+<sub><b>Hardest part:</b> making matches explainable. Each recommendation says why it was picked and which skills are missing, instead of being a black-box score.</sub><br>
+<sub><a href="https://github.com/hasishinfant/OpportuneX-ai">Code</a> · <a href="https://opportune-x-ai.vercel.app">Live app</a></sub>
 </td>
 </tr>
 </table>
 
 **More:** [OceanRaksha AI](https://github.com/AdvayaBGSCET/team-momentum), sea-safety advisories for fishermen in four languages · [AssetFlow](https://github.com/hasishinfant/Assestflow), an asset ERP drawn as a live digital twin
 
-<img src="./assets/headers/toolbox.svg" width="100%" alt="#02 Toolbox">
-<img src="./assets/toolbox.svg" width="100%" alt="Languages: TypeScript, JavaScript, Python, Java, C++. Build: React, Next.js, Vite, Node.js, Express, FastAPI. Data and cloud: PostgreSQL, Prisma, DynamoDB, AWS Lambda, Docker, Vercel. AI: multi-agent LLMs, Groq, prompt-injection defence, ML risk scoring.">
+## Now
 
-<img src="./assets/headers/activity.svg" width="100%" alt="#03 Live from my commits">
+<!--now:start-->
+Dec so far: **87 contributions** across 6 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [scam-script-radar](https://github.com/hasishinfant/scam-script-radar) (31 commits).
+<!--now:end-->
+Learning Java DSA and system design alongside.
 
-<img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
+**Stack:** TypeScript, JavaScript, Python, Java, C++ · React, Next.js, Node.js, Express, FastAPI · PostgreSQL, Prisma, DynamoDB · AWS Lambda, Docker, Vercel
+
+## A year of work
+
+<img src="./metrics/build.svg" width="100%" alt="Contributions per month as brick towers, with a tiny pixel version of me swinging from tower to tower and landing on this month's roof.">
 
 <details>
 <summary>More activity charts</summary>
 
-<img src="./metrics/build.svg" width="100%" alt="Contributions per month as brick towers, this month week by week, and a written summary">
+<img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
 <img src="./metrics/pulse.svg" width="100%" alt="Weekly contributions over the last 12 months as a line graph">
 <img src="./metrics/habits.svg" width="100%" alt="Contributions by weekday and languages across public repositories">
 
 </details>
 
-<sub>Project cards and activity charts are redrawn from GitHub every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
+<sub>Charts, project stats and the Now line are redrawn from my GitHub activity every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
