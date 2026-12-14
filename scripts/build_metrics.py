@@ -467,7 +467,9 @@ def main():
         data = fetch_live(args.login, token)
     s = analyse(data)
     os.makedirs(args.out, exist_ok=True)
-    for name, fn in (("dashboard", dashboard), ("build", build), ("pulse", pulse), ("habits", habits)):
+    import build_city
+    for name, fn in (("dashboard", dashboard), ("build", build), ("pulse", pulse), ("habits", habits),
+                     ("city", build_city.city)):
         with open(os.path.join(args.out, f"{name}.svg"), "w") as f:
             f.write(fn(s, data))
     if args.readme and os.path.exists(args.readme):

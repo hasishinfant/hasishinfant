@@ -47,7 +47,7 @@ I'm Hasish, a full-stack AI builder. I take AI apps from the interface through t
 ## Now
 
 <!--now:start-->
-Dec so far: **88 contributions** across 6 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [scam-script-radar](https://github.com/hasishinfant/scam-script-radar) (31 commits).
+Dec so far: **91 contributions** across 6 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [scam-script-radar](https://github.com/hasishinfant/scam-script-radar) (31 commits).
 <!--now:end-->
 Learning Java DSA and system design alongside.
 
@@ -55,16 +55,17 @@ Learning Java DSA and system design alongside.
 
 ## A year of work
 
-<img src="./metrics/build.svg" width="100%" alt="Contributions per month as brick towers, with a tiny pixel version of me swinging from tower to tower and landing on this month's roof.">
+<img src="./metrics/city.svg" width="100%" alt="A miniature art-deco city built from my last 12 months of contributions: each building is a day, its height that day's commits, each district a month. A tiny pixel version of me swings across the rooftops while the camera cuts between angles.">
 
 <img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
 
 <details>
 <summary>More activity charts</summary>
 
+<img src="./metrics/build.svg" width="100%" alt="Contributions per month as brick towers, with a tiny pixel me swinging from tower to tower">
 <img src="./metrics/pulse.svg" width="100%" alt="Weekly contributions over the last 12 months as a line graph">
 <img src="./metrics/habits.svg" width="100%" alt="Contributions by weekday and languages across public repositories">
 
 </details>
 
-<sub>Charts, project stats and the Now line are redrawn from my GitHub activity every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
+<sub>The city, charts, project stats and the Now line are redrawn from my GitHub activity every 6 hours by <a href="./.github/workflows/metrics.yml">a workflow in this repo</a>.</sub>
