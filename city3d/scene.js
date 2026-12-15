@@ -11,6 +11,8 @@ const WIDTH = 640, HEIGHT = 360, FPS = 12;
 const CELL = 1, FOOT = 0.74, AVENUE = 0.7;
 const GREENS = [null, '#0e6b35', '#19a347', '#34d058', '#7dffa0'];
 const ME_H = 0.22;
+const MIN_SCREEN = 0.1;    // smallest I may look, as a share of frame height
+const MAX_CHEAT = 11;      // ...but never more than 11x true scale
 
 // ---------------------------------------------------------------- helpers
 function rng(seed) {
@@ -510,6 +512,23 @@ window.__frame = (i) => {
   const st = stateAt(j, t);
   const seg = st.seg;
 
+  // camera first: how big I look depends on how far away it is
+  const shot = shots.find(s => t >= s.t0 && t < s.t1) || shots[shots.length - 1];
+  const cam = cameraFor(shot, t, j, city);
+  camera.position.copy(cam.pos);
+  camera.up.copy(cam.up);
+  camera.fov = cam.fov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(cam.target);
+
+  // never smaller than MIN_SCREEN of the frame height: close shots are true scale,
+  // wide shots cheat me bigger so I still read as the hero
+  const dist = camera.position.distanceTo(st.p.clone().add(v3(0, ME_H * .5, 0)));
+  const onScreen = ME_H / (2 * dist * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2));
+  const k = Math.min(MAX_CHEAT, Math.max(1, MIN_SCREEN / onScreen));
+  me.scale.setScalar(k);
+  const H = ME_H * k;
+
   // place and pose me
   let fwd = st.vel.clone().setY(0);
   if (fwd.lengthSq() < 1e-6) fwd = seg.mode === 'hero' ? v3(.6, 0, .8) : v3(1, 0, 0);
@@ -522,14 +541,15 @@ window.__frame = (i) => {
     const ropeDir = seg.anchor.clone().sub(hand).normalize();
     const Y = ropeDir, Z = fwd.clone().sub(Y.clone().multiplyScalar(fwd.dot(Y))).normalize(), X = Y.clone().cross(Z);
     me.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z));
-    me.position.copy(hand.clone().sub(Y.clone().multiplyScalar(ME_H * .95)));
+    me.position.copy(hand.clone().sub(Y.clone().multiplyScalar(H * .95)));
     const len = seg.anchor.distanceTo(hand);
     rope.visible = true;
-    rope.scale.set(1, len, 1);
+    rope.scale.set(Math.min(k, 3), len, Math.min(k, 3));
     rope.position.copy(hand.clone().lerp(seg.anchor, .5));
     rope.quaternion.setFromUnitVectors(v3(0, 1, 0), ropeDir);
   } else if (seg.mode === 'climb' && seg.wallDir) {
     me.rotation.y = Math.atan2(seg.wallDir.x, seg.wallDir.z);
+    me.position.sub(seg.wallDir.clone().multiplyScalar(.04 * (k - 1)));   // stay on the wall's face
   } else {
     me.rotation.y = Math.atan2(fwd.x, fwd.z);
   }
@@ -538,18 +558,15 @@ window.__frame = (i) => {
   // blink the beacon on the tallest day
   city.beacon.visible = Math.floor(t * 2) % 2 === 0;
 
-  // camera
-  const shot = shots.find(s => t >= s.t0 && t < s.t1) || shots[shots.length - 1];
-  const cam = cameraFor(shot, t, j, city);
-  camera.position.copy(cam.pos);
-  camera.up.copy(cam.up);
-  camera.fov = cam.fov;
-  camera.updateProjectionMatrix();
-  camera.lookAt(cam.target);
-  const centre = me.position.clone().add(v3(0, ME_H * .55, 0));
+  // key and rim lights scale with me
+  const centre = me.position.clone().add(v3(0, H * .55, 0));
   const toCam = camera.position.clone().sub(centre).setY(0).normalize();
-  key.position.copy(centre).add(toCam.clone().multiplyScalar(.45)).add(v3(0, .35, 0));
-  rimL.position.copy(centre).sub(toCam.clone().multiplyScalar(.4)).add(v3(0, .2, 0));
+  key.position.copy(centre).add(toCam.clone().multiplyScalar(.45 * k)).add(v3(0, .35 * k, 0));
+  rimL.position.copy(centre).sub(toCam.clone().multiplyScalar(.4 * k)).add(v3(0, .2 * k, 0));
+  key.distance = 2.2 * k;
+  rimL.distance = 2.0 * k;
+  key.intensity = 1.6 * Math.min(k, 4);
+  rimL.intensity = 1.4 * Math.min(k, 4);
   composer.render();
 
   // caption: which day he is standing on
