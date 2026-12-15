@@ -20,7 +20,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -46,16 +46,18 @@ jobs:
 
       - name: Render the film
         working-directory: city3d
-        run: node render.mjs --days days.json --out out/city.webp --quality 50
+        run: |
+          ffmpeg -hide_banner -encoders | grep -E 'svtav1|aom-av1|webp_anim' || true
+          node render.mjs --days days.json --out out/city
 
       # The film lives on its own branch, replaced each day, so main never grows with old renders.
       - name: Publish to the city-film branch
         run: |
-          mkdir /tmp/film && cp city3d/out/city.webp /tmp/film/
+          mkdir /tmp/film && cp city3d/out/city.avif city3d/out/city.webp /tmp/film/
           cd /tmp/film
           git init -q -b city-film
           git config user.name "Hasish Infant"
           git config user.email "hasbtech28edu@gmail.com"
-          git add city.webp
+          git add city.avif city.webp
           git commit -q -m "Render the contribution city film"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" city-film

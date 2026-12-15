@@ -91,6 +91,37 @@ def fetch_live(login, token):
                 languages=top_langs, lang_unit="bytes")
 
 
+EVENTS_QUERY = """
+query($login:String!) { user(login:$login) { contributionsCollection {
+  pullRequestContributions(first:100) { nodes { occurredAt pullRequest { number merged mergedAt repository { nameWithOwner } } } }
+  issueContributions(first:100) { nodes { occurredAt issue { number closed repository { nameWithOwner } } } }
+  pullRequestReviewContributions(first:100) { nodes { occurredAt pullRequest { number repository { nameWithOwner } } } }
+} } }"""
+
+
+def fetch_events(login, token):
+    """Merged PRs, closed issues and reviews from the last year, for the city film."""
+    body = json.dumps({"query": EVENTS_QUERY, "variables": {"login": login}}).encode()
+    req = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
+        "Authorization": f"bearer {token}", "Content-Type": "application/json", "User-Agent": "profile-metrics"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        c = json.load(r)["data"]["user"]["contributionsCollection"]
+    ev = []
+    for n in c["pullRequestContributions"]["nodes"]:
+        pr = n["pullRequest"]
+        if pr["merged"]:
+            ev.append(dict(type="pr", date=(pr["mergedAt"] or n["occurredAt"])[:10], number=pr["number"],
+                           repo=pr["repository"]["nameWithOwner"]))
+    for n in c["issueContributions"]["nodes"]:
+        if n["issue"]["closed"]:
+            ev.append(dict(type="issue", date=n["occurredAt"][:10], number=n["issue"]["number"],
+                           repo=n["issue"]["repository"]["nameWithOwner"]))
+    for n in c["pullRequestReviewContributions"]["nodes"]:
+        ev.append(dict(type="review", date=n["occurredAt"][:10], number=n["pullRequest"]["number"],
+                       repo=n["pullRequest"]["repository"]["nameWithOwner"]))
+    return sorted(ev, key=lambda e: e["date"])
+
+
 def load_fixture(path):
     f = json.load(open(path))
     today = dt.date.fromisoformat(f["today"])
@@ -473,7 +504,9 @@ def main():
             f.write(fn(s, data))
     if args.days_json:
         with open(args.days_json, "w") as f:
-            json.dump({"login": data["login"], "days": [{"date": d.isoformat(), "c": v} for d, v in s["days"]]}, f)
+            events = fetch_events(args.login, token) if not args.fixture else []
+            json.dump({"login": data["login"], "days": [{"date": d.isoformat(), "c": v} for d, v in s["days"]],
+                       "events": events}, f)
     if args.readme and os.path.exists(args.readme):
         write_now(args.readme, s, data)
     print(f"{s['total']} contributions, {s['active_days']} active days -> {args.out}/")

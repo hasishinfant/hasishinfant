@@ -55,7 +55,11 @@ Learning Java DSA and system design alongside.
 
 ## A year of work
 
-<img src="https://raw.githubusercontent.com/hasishinfant/hasishinfant/city-film/city.webp" width="100%" alt="A night city built from my last 12 months of contributions: each building is a day, its height and green glow that day's commits. A tiny voxel version of me runs, swings and climbs across it, filmed from aerial, street-level, chase, top-down and orbit shots, ending on my busiest day.">
+<picture>
+  <source srcset="https://raw.githubusercontent.com/hasishinfant/hasishinfant/city-film/city.avif" type="image/avif">
+  <img src="https://raw.githubusercontent.com/hasishinfant/hasishinfant/city-film/city.webp" width="100%" alt="A night city built from my last 12 months of contributions: each building is a day, its height and green glow that day's commits, with traffic, street lamps, neon and a helicopter overhead. A tiny voxel version of me swings across it from roof to roof. On the days I closed issues I fight the bugs off the rooftop; on the day a pull request was merged I catch someone falling from the tallest tower and bring them safely into that day's building. It ends on my busiest day.">
+</picture>
+<sub>Each building is one day of commits. A closed issue is a bug I fight off that day's roof. A merged PR is someone I catch mid-fall and bring safely into that day's building. A code review would be a scan of the building.</sub>
 
 <img src="./metrics/dashboard.svg" width="100%" alt="Contribution stats and a 3D brick calendar of the last 12 months">
 
