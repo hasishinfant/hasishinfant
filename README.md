@@ -47,7 +47,7 @@ I'm Hasish, a full-stack AI builder. I take AI apps from the interface through t
 ## Now
 
 <!--now:start-->
-Dec so far: **116 contributions** across 11 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [scam-script-radar](https://github.com/hasishinfant/scam-script-radar) (31 commits).
+Dec so far: **117 contributions** across 11 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [scam-script-radar](https://github.com/hasishinfant/scam-script-radar) (31 commits).
 <!--now:end-->
 Learning Java DSA and system design alongside.
 
