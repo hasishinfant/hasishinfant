@@ -47,7 +47,7 @@ I'm Hasish, a full-stack AI builder. I take AI apps from the interface through t
 ## Now
 
 <!--now:start-->
-Dec so far: **143 contributions** across 12 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [hasishinfant](https://github.com/hasishinfant/hasishinfant) (33 commits).
+Dec so far: **173 contributions** across 12 active days, mostly [satya](https://github.com/hasishinfant/satya) (41 commits) and [reskill](https://github.com/hasishinfant/reskill) (34 commits).
 <!--now:end-->
 Learning Java DSA and system design alongside.
 
