@@ -3,7 +3,7 @@
 I'm Hasish, a full-stack AI builder. I take AI apps from the interface through the model calls to a live deploy, and I care most about the moment they have to work for a real person: a fisherman deciding whether to go out, a dispatcher rerouting a truck through the hills, a first-time investor holding a stock tip.
 
 **Open to** SDE and full-stack internships, hackathon teams and project collaborations · B.Tech CSE, class of 2028<br>
-[Email](mailto:hasbtech28edu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hasish-infant) · [X](https://x.com/fanta_optimus)
+[Email](mailto:hasbtech28edu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hasish-infant) · [X](https://x.com/fanta_optimus) · [Portfolio](https://hasishinfant.dev)
 
 ## Track record
 
